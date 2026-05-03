@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Registro de Estudiantes</title>
+</head>
+<body>
+    <div class="contenedor">
+        <h2>Agregar Estudiante</h2>
+    
+        <input type="text" id="nombre" placeholder="Nombre">
+        <input type="text" id="carrera" placeholder="Carrera">
+        <button onclick="guardar()">Guardar</button>
+
+    </div>
+
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm'
+
+        const supabaseUrl = 'https://qjftuzazdbtvbbwkkpzt.supabase.co'
+        const supabaseKey = 'sb_publishable_OZvOkrJf203W2thpJljjbg_zd_1p-2v'
+
+        const supabase = createClient(supabaseUrl, supabaseKey)
+
+        async function guardar() {
+        const nombre = document.getElementById('nombre').value
+        const carrera = document.getElementById('carrera').value
+
+        const { data, error } = await supabase
+        .from('estudiantes')
+        .insert([{ nombre, carrera }])
+
+        if (error) {
+        alert('Error: ' + error.message)
+        } else {
+        alert('Guardado con éxito')
+            }
+        }
+
+        window.guardar = guardar
+  </script>
+</body>
+</html>
